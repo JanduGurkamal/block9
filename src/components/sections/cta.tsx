@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { ArrowRight, Mail } from "lucide-react";
 import { MagneticButton } from "@/components/ui/magnetic-button";
 import { RevealItem, SectionReveal } from "@/components/ui/section-reveal";
+import { PaymentTrustStrip } from "@/components/trust/payment-trust-strip";
 
 export function CTA() {
   return (
@@ -46,6 +47,10 @@ export function CTA() {
                     Schedule a call
                     <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                   </a>
+                </div>
+
+                <div className="mt-14 border-t border-white/10 pt-10">
+                  <PaymentTrustStrip variant="light" />
                 </div>
               </div>
             </motion.div>

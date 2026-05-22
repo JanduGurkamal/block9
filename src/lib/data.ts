@@ -11,8 +11,7 @@ import {
 export const navLinks = [
   { label: "Services", href: "#services" },
   { label: "Process", href: "#process" },
-  { label: "Work", href: "#work" },
-  { label: "Insights", href: "#metrics" },
+  { label: "Partners", href: "#partners" },
 ];
 
 export type ServiceDoodle =
@@ -221,32 +220,47 @@ export const whyTrustStats = [
   { value: "4.2B", label: "Value engineered" },
 ];
 
-export const processSteps = [
+export type OpsPhaseId = "optimize" | "facilitate" | "grow";
+
+export const operationalPhases = [
   {
-    step: "01",
-    title: "Discovery & Architecture",
+    id: "optimize" as OpsPhaseId,
+    phase: "01",
+    title: "Optimize",
     description:
-      "Deep technical discovery, stakeholder alignment, and solution architecture with clear trade-offs.",
+      "We analyze and refine operational systems for clarity, efficiency, and scalable execution.",
+    telemetry: ["process.map", "efficiency↑", "clarity.lock"],
+    accent: "#22d3ee",
+    glow: "rgba(34, 211, 238, 0.35)",
   },
   {
-    step: "02",
-    title: "Design & Prototype",
+    id: "facilitate" as OpsPhaseId,
+    phase: "02",
+    title: "Facilitate",
     description:
-      "High-fidelity UX, interactive prototypes, and validation loops before a single line of production code.",
+      "We provide guidance, training, and operational alignment that empowers teams to execute confidently.",
+    telemetry: ["teams.sync", "enable.flow", "align.core"],
+    accent: "#818cf8",
+    glow: "rgba(129, 140, 248, 0.35)",
   },
   {
-    step: "03",
-    title: "Build & Integrate",
+    id: "grow" as OpsPhaseId,
+    phase: "03",
+    title: "Grow",
     description:
-      "Iterative delivery with CI/CD, automated testing, and seamless integration into your stack.",
-  },
-  {
-    step: "04",
-    title: "Scale & Optimize",
-    description:
-      "Performance tuning, observability, and continuous improvement backed by real production data.",
+      "We engineer measurable outcomes that scale operational performance and business growth.",
+    telemetry: ["scale.out", "perf.accel", "growth.live"],
+    accent: "#a78bfa",
+    glow: "rgba(167, 139, 250, 0.38)",
   },
 ];
+
+/** @deprecated Use operationalPhases */
+export const processSteps = operationalPhases.map((s) => ({
+  step: s.phase,
+  title: s.title,
+  description: s.description,
+}));
 
 export const caseStudies = [
   {
@@ -335,13 +349,25 @@ export const trustBadges = [
   { label: "SOC 2 Type II", status: "progress" as const },
 ];
 
-export const trustedLogos = [
-  "Stripe",
-  "Vercel",
-  "Datadog",
-  "Linear",
-  "Supabase",
-  "Raycast",
-  "Redis",
-  "Notion",
+export const strategicPartners = [
+  { id: "wise-wallets", name: "Wise Wallets", tag: "Fintech" },
+  { id: "erik-madsen", name: "Erik Madsen", tag: "Advisory" },
+  { id: "webnauts", name: "WebNauts", tag: "Technology" },
+  { id: "webhive", name: "Webhive Digital", tag: "Growth" },
+];
+
+export const affiliatedVentures = [
+  { id: "recyclorobo", name: "Recyclorobo" },
+  { id: "eazy-return", name: "Eazy Return" },
+  { id: "coast-to-coast", name: "Coast to Coast" },
+  { id: "kik", name: "KIK" },
+  { id: "goperiksa", name: "Goperiksa" },
+  { id: "ignite-x", name: "Ignite-X.ai" },
+  { id: "edge-mitra", name: "EDGE Mitra Teknologi" },
+];
+
+export const paymentMethods = [
+  { id: "visa", name: "Visa" },
+  { id: "mastercard", name: "Mastercard" },
+  { id: "amex", name: "American Express" },
 ];

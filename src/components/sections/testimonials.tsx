@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { Quote } from "lucide-react";
 import { RevealItem, SectionReveal } from "@/components/ui/section-reveal";
+import { ComplianceStrip } from "@/components/trust/compliance-strip";
 import { testimonials } from "@/lib/data";
 
 export function Testimonials() {
@@ -47,6 +48,10 @@ export function Testimonials() {
             </RevealItem>
           ))}
         </SectionReveal>
+
+        <div className="mx-auto mt-20 max-w-3xl border-t border-border pt-10">
+          <ComplianceStrip variant="inline" className="flex flex-col items-center text-center sm:items-center" />
+        </div>
       </div>
     </section>
   );

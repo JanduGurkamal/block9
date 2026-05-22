@@ -1,5 +1,6 @@
 import { Layers } from "lucide-react";
 import Link from "next/link";
+import { ComplianceStrip } from "@/components/trust/compliance-strip";
 import { navLinks } from "@/lib/data";
 
 const footerLinks = {
@@ -56,7 +57,11 @@ export function Footer() {
           </div>
         </div>
 
-        <div className="mt-16 flex flex-col items-center justify-between gap-6 border-t border-border pt-8 sm:flex-row">
+        <div className="mt-16 border-t border-border pt-10">
+          <ComplianceStrip variant="footer" />
+        </div>
+
+        <div className="mt-10 flex flex-col items-center justify-between gap-6 border-t border-border pt-8 sm:flex-row">
           <p className="text-xs text-muted">
             © {new Date().getFullYear()} Block9 Technologies. All rights
             reserved.

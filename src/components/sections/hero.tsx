@@ -80,8 +80,8 @@ export function Hero() {
                   Book a strategy call
                   <ArrowRight className="h-4 w-4" />
                 </MagneticButton>
-                <MagneticButton href="#work" variant="secondary">
-                  View case studies
+                <MagneticButton href="#process" variant="secondary">
+                  How we work
                 </MagneticButton>
               </div>
             </RevealItem>
