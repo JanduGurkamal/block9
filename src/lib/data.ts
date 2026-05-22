@@ -349,6 +349,27 @@ export const trustBadges = [
   { label: "SOC 2 Type II", status: "progress" as const },
 ];
 
+export const footerStatement = {
+  primary: "Engineering what's next.",
+  secondary: "Operational clarity at enterprise scale.",
+};
+
+export const systemStatusIndicators = [
+  { id: "infra", label: "Infrastructure Online", state: "active" as const },
+  { id: "pipeda", label: "PIPEDA Aligned", state: "active" as const },
+  { id: "delivery", label: "Enterprise Delivery Ready", state: "active" as const },
+  { id: "ai", label: "AI Systems Active", state: "active" as const },
+];
+
+export const footerNavLinks = [
+  { label: "Services", href: "#services" },
+  { label: "Process", href: "#process" },
+  { label: "Partners", href: "#partners" },
+  { label: "Contact", href: "#contact" },
+  { label: "Privacy", href: "#" },
+  { label: "Security", href: "#" },
+];
+
 export const strategicPartners = [
   { id: "wise-wallets", name: "Wise Wallets", tag: "Fintech" },
   { id: "erik-madsen", name: "Erik Madsen", tag: "Advisory" },
