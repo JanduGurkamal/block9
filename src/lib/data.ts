@@ -97,27 +97,128 @@ export const services = [
   },
 ];
 
-export const whyChooseUs = [
+export type StoryVisual =
+  | "expertise"
+  | "customization"
+  | "innovation"
+  | "results"
+  | "comprehensive";
+
+export const storyChapters = [
   {
-    title: "Engineering-first DNA",
+    id: "expertise",
+    chapter: "01",
+    label: "Expertise",
+    title: "Expertise",
+    headline: "Engineering expertise built through complex systems",
     description:
-      "Senior architects and staff engineers—not account managers—lead every engagement from day one.",
+      "Our team brings deep technical experience across scalable platforms, infrastructure architecture, automation systems, and enterprise-grade delivery.",
+    philosophy:
+      "Complexity is our baseline—we design for production reality, not demo environments.",
+    outcomes: [
+      "Scalable platform & infrastructure architecture",
+      "Automation systems at enterprise depth",
+      "Staff-level engineering from discovery to deploy",
+    ],
+    metric: "40+",
+    metricLabel: "Senior engineers on programs",
+    visual: "expertise" as StoryVisual,
+    accent: "#818cf8",
+    glow: "rgba(129, 140, 248, 0.45)",
   },
   {
-    title: "Ship velocity without debt",
+    id: "customization",
+    chapter: "02",
+    label: "Customization",
+    title: "Customization",
+    headline: "Solutions tailored to operational reality",
     description:
-      "We balance speed with maintainability using proven patterns from hyperscale product teams.",
+      "We design around your workflows, constraints, and business objectives—not generic frameworks or one-size-fits-all implementations.",
+    philosophy:
+      "Your operating model defines the architecture—we adapt systems to how you actually run.",
+    outcomes: [
+      "Workflow-aligned system design",
+      "Constraint-aware implementation paths",
+      "Business-objective driven roadmaps",
+    ],
+    metric: "100%",
+    metricLabel: "Tailored delivery model",
+    visual: "customization" as StoryVisual,
+    accent: "#22d3ee",
+    glow: "rgba(34, 211, 238, 0.4)",
   },
   {
-    title: "Transparent delivery",
+    id: "innovation",
+    chapter: "03",
+    label: "Innovation",
+    title: "Innovation",
+    headline: "Built at the edge of modern technology",
     description:
-      "Real-time dashboards, sprint demos, and measurable KPIs keep stakeholders aligned.",
+      "We continuously integrate emerging technologies, AI systems, automation tooling, and scalable engineering practices to keep clients ahead.",
+    philosophy:
+      "Innovation is operational—new capability only matters when it ships safely into production.",
+    outcomes: [
+      "AI systems integrated with guardrails",
+      "Modern automation & orchestration tooling",
+      "Forward-compatible engineering practices",
+    ],
+    metric: "AI",
+    metricLabel: "Native capability layer",
+    visual: "innovation" as StoryVisual,
+    accent: "#c084fc",
+    glow: "rgba(192, 132, 252, 0.4)",
   },
   {
-    title: "Global scale, boutique care",
+    id: "results",
+    chapter: "04",
+    label: "Results",
+    title: "Results-Driven",
+    headline: "Focused on measurable operational impact",
     description:
-      "Enterprise-grade delivery with the responsiveness of a dedicated product squad.",
+      "Our work is engineered to improve deployment speed, operational clarity, scalability, and long-term business performance.",
+    philosophy:
+      "Every initiative ties to metrics leadership can track—from latency to release cadence to cost of change.",
+    outcomes: [
+      "Faster, safer deployment velocity",
+      "Clear operational & engineering telemetry",
+      "Scalability that holds under growth",
+    ],
+    metric: "3×",
+    metricLabel: "Avg. delivery acceleration",
+    visual: "results" as StoryVisual,
+    accent: "#34d399",
+    glow: "rgba(52, 211, 153, 0.4)",
   },
+  {
+    id: "comprehensive",
+    chapter: "05",
+    label: "Comprehensive",
+    title: "Comprehensive Approach",
+    headline: "End-to-end transformation across the stack",
+    description:
+      "From infrastructure and software engineering to automation, AI, and operational consulting—we align every layer of the business transformation journey.",
+    philosophy:
+      "Transformation is a system problem—software, infrastructure, data, and operations must move together.",
+    outcomes: [
+      "Unified stack-wide engineering strategy",
+      "Cross-layer automation & AI alignment",
+      "Consulting tied to implementation outcomes",
+    ],
+    metric: "7",
+    metricLabel: "Integrated disciplines",
+    visual: "comprehensive" as StoryVisual,
+    accent: "#38bdf8",
+    glow: "rgba(56, 189, 248, 0.4)",
+  },
+];
+
+/** @deprecated Use storyChapters */
+export const whyChooseUs = storyChapters;
+
+export const whyTrustStats = [
+  { value: "240+", label: "Programs delivered" },
+  { value: "98%", label: "Retention rate" },
+  { value: "4.2B", label: "Value engineered" },
 ];
 
 export const processSteps = [
@@ -197,6 +298,41 @@ export const testimonials = [
     author: "Elena Vasquez",
     role: "Chief Digital Officer, LogiStream",
   },
+];
+
+export const accreditations = [
+  {
+    id: "dnb",
+    name: "Dun & Bradstreet",
+    shortName: "D&B",
+    description: "Verified business identity, credit profile, and operational transparency.",
+    status: "Verified",
+    logo: "/accreditations/dnb.svg",
+    accent: "#6366f1",
+  },
+  {
+    id: "bbb",
+    name: "Better Business Bureau",
+    shortName: "BBB",
+    description: "Accredited business standards with commitment to ethical client practices.",
+    status: "Accredited",
+    logo: "/accreditations/bbb.svg",
+    accent: "#06b6d4",
+  },
+  {
+    id: "vancouver",
+    name: "City of Vancouver",
+    shortName: "Vancouver",
+    description: "Licensed technology operator aligned with municipal business regulations.",
+    status: "Licensed",
+    logo: "/accreditations/vancouver.svg",
+    accent: "#8b5cf6",
+  },
+];
+
+export const trustBadges = [
+  { label: "PIPEDA aligned", status: "active" as const },
+  { label: "SOC 2 Type II", status: "progress" as const },
 ];
 
 export const trustedLogos = [

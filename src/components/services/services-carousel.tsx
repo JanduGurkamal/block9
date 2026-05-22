@@ -38,6 +38,7 @@ export function ServicesCarousel() {
   const isPausedRef = useRef(false);
   const manualPauseRef = useRef(false);
   const [isHovered, setIsHovered] = useState(false);
+  const [isTempPaused, setIsTempPaused] = useState(false);
   const isAutoScrollingRef = useRef(false);
   const resumeTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const userScrollTimeoutRef = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -57,15 +58,17 @@ export function ServicesCarousel() {
   };
 
   const isAutoPlaying =
-    autoEnabled && !prefersReducedMotion && !isHovered && !isPausedRef.current;
+    autoEnabled && !prefersReducedMotion && !isHovered && !isTempPaused;
 
   const pauseAutoPlay = useCallback((scheduleResume = false) => {
     isPausedRef.current = true;
+    setIsTempPaused(true);
     clearResumeTimeout();
     if (scheduleResume && !manualPauseRef.current) {
       resumeTimeoutRef.current = setTimeout(() => {
         if (!manualPauseRef.current) {
           isPausedRef.current = false;
+          setIsTempPaused(false);
         }
       }, RESUME_DELAY_MS);
     }
@@ -75,6 +78,7 @@ export function ServicesCarousel() {
     clearResumeTimeout();
     manualPauseRef.current = false;
     isPausedRef.current = false;
+    setIsTempPaused(false);
   }, []);
 
   const updateScrollState = useCallback(() => {
@@ -195,6 +199,7 @@ export function ServicesCarousel() {
       onMouseLeave={() => {
         setIsHovered(false);
         isPausedRef.current = false;
+        setIsTempPaused(false);
         pauseAutoPlay(true);
       }}
       onFocusCapture={() => pauseAutoPlay(true)}
